@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Photo Morphing Slider</title>
+
+<style>
+    body {
+        background: #111;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        height: 100vh;
+        margin: 0;
+        font-family: Arial;
+        color: white;
+    }
+
+    .container {
+        position: relative;
+        width: 360px;
+        height: 540px;
+        overflow: hidden;
+        border-radius: 12px;
+        box-shadow: 0 0 20px rgba(255,255,255,0.2);
+        margin-bottom: 20px;
+    }
+
+    img {
+        position: absolute;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        top: 0;
+        left: 0;
+        transition: opacity 0.05s linear;
+    }
+
+    #before { opacity: 1; }
+    #after  { opacity: 0; }
+
+    .slider-container {
+        width: 360px;
+        text-align: center;
+    }
+
+    input[type="range"] {
+        width: 100%;
+        margin-top: 10px;
+    }
+
+    .label {
+        font-size: 16px;
+        margin-bottom: 5px;
+    }
+</style>
+</head>
+
+<body>
+
+<div class="container">
+    <img id="before" src="0b68be30-7056-4ac7-8f58-db28d5d41b75.jpg" />
+    <img id="after"  src="cfed0382-c945-41a9-8ab2-2e3d145b0a9f.jpg" />
+</div>
+
+<div class="slider-container">
+    <div class="label">王鳖现原形的百分比：<span id="percentText">0%</span></div>
+    <input type="range" id="slider" min="0" max="100" value="0" />
+</div>
+
+<script>
+const before = document.getElementById("before");
+const after  = document.getElementById("after");
+const slider = document.getElementById("slider");
+const percentText = document.getElementById("percentText");
+
+slider.oninput = function() {
+    const p = slider.value;
+    percentText.textContent = p + "%";
+
+    after.style.opacity = p / 100;
+    before.style.opacity = 1 - (p / 100);
+};
+</script>
+
+</body>
+</html>
